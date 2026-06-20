@@ -1,0 +1,19 @@
+{
+	"name": "@tentaclepay/verifier",
+	"type": "module",
+	"scripts": {
+		"dev": "wrangler dev",
+		"deploy": "wrangler deploy --minify",
+		"cf-typegen": "wrangler types --env-interface CloudflareBindings"
+	},
+	"dependencies": {
+		"@hono/zod-validator": "^0.8.0",
+		"@mysten/sui": "^2.19.0",
+		"@tentaclepay/sdk": "^0.0.9",
+		"hono": "^4.12.26",
+		"zod": "^4.4.3"
+	},
+	"devDependencies": {
+		"wrangler": "^4.4.0"
+	}
+}
