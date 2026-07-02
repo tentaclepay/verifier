@@ -1,11 +1,10 @@
 import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 import { z } from "zod";
-import { Env } from "./env";
 import { buildPayAndSignAttestationBytes } from "@tentaclepay/sdk";
 import { Ed25519Keypair } from "@mysten/sui/keypairs/ed25519";
 
-const app = new Hono<Env>();
+const app = new Hono();
 
 app.get("/", (c) => {
 	return c.text("Tentacle Pay verifier!");
@@ -44,7 +43,7 @@ app.post("/verify", zValidator("json", verifySchema), async (c) => {
 		validBefore: BigInt(validBefore),
 	});
 
-	const keypair = Ed25519Keypair.fromSecretKey(c.env.VERIFIER_PRIVATE_KEY);
+	const keypair = Ed25519Keypair.fromSecretKey(Bun.env.VERIFIER_PRIVATE_KEY);
 
 	const attestationSignature = await keypair.sign(attestationBytes);
 
